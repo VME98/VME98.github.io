@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Fastore</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f5f7;
+      --border: rgba(0, 0, 0, 0.09);
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --accent: #4f63ff;
+      --emerald: #199a5c;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141416;
+        --surface: #1d1d21;
+        --border: rgba(255, 255, 255, 0.10);
+        --text: #f5f5f7;
+        --muted: #a1a1a6;
+        --accent: #6c7dff;
+        --emerald: #32c97d;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 820px; margin: 0 auto; padding: 36px 24px 72px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      padding-bottom: 20px; border-bottom: 1px solid var(--border); gap: 16px;
+    }
+    .nav-left { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; font-weight: 700; }
+    .logo {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: linear-gradient(135deg, #4f63ff, #8b5cf6);
+      color: #fff; font-weight: 700; font-size: 15px; display: grid; place-items: center;
+    }
+    nav a { color: var(--muted); text-decoration: none; font-size: 13.5px; margin-right: 14px; font-weight: 500; }
+    nav a.current, nav a:hover { color: var(--accent); }
+    .lang-switch {
+      display: inline-flex; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 3px; gap: 2px;
+    }
+    .lang-switch button {
+      border: 0; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 600;
+      padding: 5px 10px; border-radius: 6px; cursor: pointer;
+    }
+    .lang-switch button.active { background: var(--accent); color: #fff; }
+    h1 { font-size: 28px; margin: 32px 0 6px; letter-spacing: -0.02em; }
+    .updated { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+    .summary {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 20px; margin-bottom: 28px;
+    }
+    .summary strong { color: var(--emerald); }
+    h2 { font-size: 18px; margin: 30px 0 10px; letter-spacing: -0.01em; }
+    p, li { font-size: 14.5px; }
+    ul { padding-left: 20px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;
+      background: var(--surface); padding: 2px 6px; border-radius: 5px;
+    }
+    footer {
+      margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border);
+      font-size: 12.5px; color: var(--muted);
+    }
+    [data-lang] { display: none; }
+    html[data-active-lang="en"] [data-lang="en"] { display: block; }
+    html[data-active-lang="zh"] [data-lang="zh"] { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="nav-left">
+        <a class="brand" href="../"><span class="logo">F</span><span>Fastore</span></a>
+        <nav>
+          <a class="current" href="../privacy/">Privacy</a>
+          <a href="../support/">Support</a>
+          <a href="../terms/">Terms</a>
+        </nav>
+      </div>
+      <div class="lang-switch">
+        <button id="btn-en" onclick="setLang('en')">English</button>
+        <button id="btn-zh" onclick="setLang('zh')">简体中文</button>
+      </div>
+    </header>
+
+    <main>
+      <div data-lang="en">
+        <h1>Privacy Policy</h1>
+        <div class="updated">Effective Date: December 14, 2026</div>
+        <div class="summary">
+          <strong>Core Commitment:</strong> Fastore collects <strong>no personal data</strong>, runs <strong>no backend relay servers</strong>, and embeds <strong>no third-party analytics, ads, or crash-tracking SDKs</strong>. Your credentials, app metadata, and snapshots stay on your Mac.
+        </div>
+
+        <h2>1. Data We Do Not Collect</h2>
+        <p>Fastore operates as a local-first macOS application inside Apple's App Sandbox. We do not operate cloud accounts, telemetry pipelines, behavioral analytics, advertising identifiers, or remote proxy servers. We never receive, view, or store your Apple Developer credentials, App Store metadata, screenshots, builds, or customer reviews.</p>
+
+        <h2>2. Local Credential &amp; Workspace Storage</h2>
+        <ul>
+          <li><strong>App Store Connect API Keys (.p8)</strong>: Private keys and API credentials are stored locally in your macOS Keychain. Fastore generates short-lived ES256 JWT tokens on-device to communicate directly with Apple's official <code>api.appstoreconnect.apple.com</code> endpoints over HTTPS.</li>
+          <li><strong>Local Drafts, Snapshots &amp; Audit Logs</strong>: Stored strictly inside Fastore's sandboxed Application Support container on your Mac, or in a local repository folder you explicitly authorize via macOS Security-Scoped Bookmarks (optional GitOps mode).</li>
+          <li><strong>Interactive Demo Mode</strong>: Runs completely offline using local synthetic data and never sends network requests to Apple or any external server.</li>
+        </ul>
+
+        <h2>3. Optional Third-Party AI Providers (BYOK)</h2>
+        <p>Fastore provides optional Bring-Your-Own-Key (BYOK) AI translation and drafting features (such as OpenAI, Anthropic, Google Gemini, or a custom OpenAI-compatible endpoint):</p>
+        <ul>
+          <li>This feature is disabled by default until you explicitly configure your own API key and confirm consent before sending data.</li>
+          <li>Your AI API key is stored locally in macOS Keychain.</li>
+          <li>When you actively trigger AI translation or drafting, only the selected App Store metadata text (such as release notes, descriptions, or customer review text) is sent directly from your Mac to your chosen AI provider. Fastore never proxies or logs these payloads.</li>
+          <li>Processing of those requests is governed by the privacy policy of the AI provider you choose. Changing your AI provider or custom endpoint requires fresh confirmation.</li>
+        </ul>
+
+        <h2>4. Data Retention, Deletion &amp; Revocation</h2>
+        <p>Because all data resides exclusively on your Mac, you have complete and immediate control:</p>
+        <ul>
+          <li><strong>Delete Credentials</strong>: Remove any App Store Connect key or AI API key anytime in <em>Fastore → Settings</em> to immediately delete it from macOS Keychain.</li>
+          <li><strong>Revoke Folder Access</strong>: Unbind any optional GitOps repository folder in the toolbar mode menu to immediately clear its Security-Scoped Bookmark.</li>
+          <li><strong>Revoke API Access at Apple</strong>: You may revoke your API key at any time in <a href="https://appstoreconnect.apple.com/access/integrations/api" target="_blank" rel="noopener">App Store Connect → Users and Access → Integrations</a>.</li>
+          <li><strong>Full Removal</strong>: Uninstalling Fastore and removing its sandboxed container deletes all local caches, drafts, snapshots, and audit logs.</li>
+        </ul>
+
+        <h2>5. Contact</h2>
+        <p>If you have any questions about this Privacy Policy, please contact us via the support email listed on our <a href="../support/">Support page</a>.</p>
+      </div>
+
+      <div data-lang="zh">
+        <h1>隐私政策</h1>
+        <div class="updated">生效日期：2026 年 12 月 14 日</div>
+        <div class="summary">
+          <strong>核心承诺：</strong>Fastore <strong>不收集任何个人数据</strong>、<strong>不设任何中转服务器</strong>、<strong>不集成任何第三方统计、广告或埋点 SDK</strong>。你的 API 私钥、商店文案、素材快照与审计日志均仅保存在你自己的 Mac 本地。
+        </div>
+
+        <h2>一、我们不收集的数据</h2>
+        <p>Fastore 是一款运行在 macOS App Sandbox 内的本地优先桌面应用。我们不提供云端账号体系，不部署数据上报或行为追踪服务，也不经过任何自建中转服务器处理你的业务请求。我们永远无法获取、查看或留存你的 Apple 开发者凭据、商店文案、截屏素材、安装包或用户评论。</p>
+
+        <h2>二、本地凭据与工作区存储</h2>
+        <ul>
+          <li><strong>App Store Connect API 密钥（.p8）</strong>：私钥与凭据仅加密保存在你本机的 macOS 钥匙串（Keychain）中。Fastore 在本地签发短期 ES256 JWT，通过 HTTPS 直连 Apple 官方接口 <code>api.appstoreconnect.apple.com</code>。</li>
+          <li><strong>草稿、快照与审计日志</strong>：默认保存在本机沙盒内的 Application Support 目录；仅当你通过系统目录选择器主动授权（Security-Scoped Bookmarks）开启可选 GitOps 模式时，才会读写你指定的本地项目目录。</li>
+          <li><strong>离线演示模式（Demo Mode）</strong>：全部使用本地模拟数据运行，绝不向 Apple 或任何外部服务器发起网络请求。</li>
+        </ul>
+
+        <h2>三、可选的第三方 AI 服务（BYOK 自带密钥）</h2>
+        <p>Fastore 提供可选的 BYOK（自带密钥）多语言翻译与回复辅助能力（支持 OpenAI、Anthropic、Google Gemini 或自定义兼容接口）：</p>
+        <ul>
+          <li>该功能默认关闭，仅在你主动配置自己的 API Key 并在首次发送前明确阅读确认同意后才会启用。</li>
+          <li>你的 AI API Key 仅加密保存在本机 macOS 钥匙串中。</li>
+          <li>当你主动触发翻译或拟稿时，仅被选中的商店元数据文本（如更新说明、应用描述或评论内容）会从你的 Mac 直接发送至你自选的第三方 AI 服务商；Fastore 绝不中转、记录或留存这些请求。</li>
+          <li>第三方 AI 服务商对文本的处理遵循该服务商自身的隐私政策；当你切换服务商或自定义接口地址时，Fastore 会再次向你确认数据去向。</li>
+        </ul>
+
+        <h2>四、数据保留、删除与权限撤销</h2>
+        <p>所有数据均完全掌控在你自己的 Mac 本地，你可以随时自主删除或撤销授权：</p>
+        <ul>
+          <li><strong>删除凭据</strong>：在 <em>Fastore → 设置</em> 中随时删除任意 ASC API Key 或 AI API Key，系统将立即从 macOS 钥匙串中清除对应密钥。</li>
+          <li><strong>撤销本地目录授权</strong>：点击顶栏工作模式菜单中的「解绑目录」，立即清除对应的 Security-Scoped Bookmark 授权书签。</li>
+          <li><strong>在 Apple 端吊销密钥</strong>：你可随时前往 <a href="https://appstoreconnect.apple.com/access/integrations/api" target="_blank" rel="noopener">App Store Connect → 用户和访问 → 集成</a> 撤销对应的 API 密钥。</li>
+          <li><strong>彻底清除</strong>：卸载 Fastore 并删除其沙盒容器目录即可清除所有本地草稿、快照与审计记录。</li>
+        </ul>
+
+        <h2>五、联系我们</h2>
+        <p>如对本隐私政策有任何疑问，请通过 <a href="../support/">技术支持页面</a> 所列的联系邮箱与我们联系。</p>
+      </div>
+    </main>
+
+    <footer>
+      <div data-lang="en">Fastore is an independent third-party studio for App Store Connect and is not affiliated with or endorsed by Apple Inc.</div>
+      <div data-lang="zh">Fastore 是面向 App Store Connect 的独立第三方工具，与 Apple Inc. 无任何隶属或背书关系。</div>
+    </footer>
+  </div>
+  <script>
+    function setLang(lang) {
+      document.documentElement.setAttribute('data-active-lang', lang);
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+      try { localStorage.setItem('fastore_lang', lang); } catch (_) {}
+    }
+    (function init() {
+      var saved = null;
+      try { saved = localStorage.getItem('fastore_lang'); } catch (_) {}
+      var pref = saved || ((navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en');
+      setLang(pref);
+    })();
+  </script>
+</body>
+</html>

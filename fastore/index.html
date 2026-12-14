@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fastore — Privacy, Support & Legal</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f5f7;
+      --border: rgba(0, 0, 0, 0.09);
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --accent: #4f63ff;
+      --accent-soft: rgba(79, 99, 255, 0.10);
+      --emerald: #199a5c;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141416;
+        --surface: #1d1d21;
+        --border: rgba(255, 255, 255, 0.10);
+        --text: #f5f5f7;
+        --muted: #a1a1a6;
+        --accent: #6c7dff;
+        --accent-soft: rgba(108, 125, 255, 0.14);
+        --emerald: #32c97d;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 820px; margin: 0 auto; padding: 36px 24px 72px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 24px; border-bottom: 1px solid var(--border); gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #4f63ff, #8b5cf6);
+      color: #fff; font-weight: 700; font-size: 18px;
+      display: grid; place-items: center;
+    }
+    .brand-title { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    .lang-switch {
+      display: inline-flex; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 3px; gap: 2px;
+    }
+    .lang-switch button {
+      border: 0; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 600;
+      padding: 5px 10px; border-radius: 6px; cursor: pointer;
+    }
+    .lang-switch button.active { background: var(--accent); color: #fff; }
+    h1 { font-size: 28px; margin: 36px 0 10px; letter-spacing: -0.02em; }
+    .lead { color: var(--muted); font-size: 15.5px; margin: 0 0 28px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 24px; }
+    .card {
+      display: block; text-decoration: none; color: inherit;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px; transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card h2 { font-size: 16px; margin: 0 0 8px; }
+    .card p { font-size: 13.5px; color: var(--muted); margin: 0; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 600; color: var(--emerald);
+      background: rgba(25, 154, 92, 0.12); padding: 4px 10px; border-radius: 999px;
+    }
+    footer {
+      margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border);
+      font-size: 12.5px; color: var(--muted);
+    }
+    [data-lang] { display: none; }
+    html[data-active-lang="en"] [data-lang="en"] { display: block; }
+    html[data-active-lang="zh"] [data-lang="zh"] { display: block; }
+    html[data-active-lang="en"] span[data-lang="en"], html[data-active-lang="zh"] span[data-lang="zh"] { display: inline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="./">
+        <div class="logo">F</div>
+        <div>
+          <div class="brand-title">Fastore</div>
+          <div class="brand-sub">App Store Studio</div>
+        </div>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button id="btn-en" onclick="setLang('en')">English</button>
+        <button id="btn-zh" onclick="setLang('zh')">简体中文</button>
+      </div>
+    </header>
+
+    <main>
+      <div data-lang="en">
+        <div style="margin-top: 28px;"><span class="pill">● Zero Telemetry · Local Keychain · Direct API</span></div>
+        <h1>Fastore Legal &amp; Support Center</h1>
+        <p class="lead">Fastore is an independent third-party macOS studio for App Store Connect with local-first safety guardrails, multi-locale editing, and snapshot rollback.</p>
+        <div class="cards">
+          <a class="card" href="./privacy/">
+            <h2>Privacy Policy →</h2>
+            <p>Zero relay servers, local macOS Keychain storage, BYOK AI direct disclosure, and data control.</p>
+          </a>
+          <a class="card" href="./support/">
+            <h2>Support &amp; FAQ →</h2>
+            <p>API Key (.p8) setup, sandboxed .ipa/.pkg upload, GitOps bookmarks, Demo mode, and contact info.</p>
+          </a>
+          <a class="card" href="./terms/">
+            <h2>Terms of Use →</h2>
+            <p>License scope, independent third-party disclaimer, and responsibilities for App Store Connect actions.</p>
+          </a>
+        </div>
+      </div>
+
+      <div data-lang="zh">
+        <div style="margin-top: 28px;"><span class="pill">● 零遥测 · 本机钥匙串 · 官方接口直连</span></div>
+        <h1>Fastore 法务与技术支持中心</h1>
+        <p class="lead">Fastore 是一款面向 App Store Connect 的独立第三方 macOS 发布工作台，提供推送前 Plan &amp; Diff 安全护栏、多语言本地化与快照回滚能力。</p>
+        <div class="cards">
+          <a class="card" href="./privacy/">
+            <h2>隐私政策 →</h2>
+            <p>无中转服务器、私钥仅存本机 macOS 钥匙串、BYOK 第三方 AI 直连披露与数据删除指南。</p>
+          </a>
+          <a class="card" href="./support/">
+            <h2>技术支持与常见问题 →</h2>
+            <p>API 密钥（.p8）获取、沙盒纯 REST 传包、GitOps 目录授权、演示模式与联系支持方式。</p>
+          </a>
+          <a class="card" href="./terms/">
+            <h2>服务条款 →</h2>
+            <p>软件使用许可、独立第三方免责声明及使用 App Store Connect 与第三方 AI 服务的相关责任说明。</p>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div data-lang="en">Fastore is an independent third-party studio for App Store Connect and is not affiliated with, sponsored by, or endorsed by Apple Inc. App Store, App Store Connect, TestFlight, and macOS are trademarks of Apple Inc.</div>
+      <div data-lang="zh">Fastore 是面向 App Store Connect 的独立第三方工具，与 Apple Inc. 无任何隶属、赞助或背书关系。App Store、App Store Connect、TestFlight 与 macOS 均为 Apple Inc. 的注册商标。</div>
+    </footer>
+  </div>
+  <script>
+    function setLang(lang) {
+      document.documentElement.setAttribute('data-active-lang', lang);
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+      try { localStorage.setItem('fastore_lang', lang); } catch (_) {}
+    }
+    (function init() {
+      var saved = null;
+      try { saved = localStorage.getItem('fastore_lang'); } catch (_) {}
+      var pref = saved || ((navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en');
+      setLang(pref);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Use — Fastore</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f5f7;
+      --border: rgba(0, 0, 0, 0.09);
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --accent: #4f63ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141416;
+        --surface: #1d1d21;
+        --border: rgba(255, 255, 255, 0.10);
+        --text: #f5f5f7;
+        --muted: #a1a1a6;
+        --accent: #6c7dff;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 820px; margin: 0 auto; padding: 36px 24px 72px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      padding-bottom: 20px; border-bottom: 1px solid var(--border); gap: 16px;
+    }
+    .nav-left { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; font-weight: 700; }
+    .logo {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: linear-gradient(135deg, #4f63ff, #8b5cf6);
+      color: #fff; font-weight: 700; font-size: 15px; display: grid; place-items: center;
+    }
+    nav a { color: var(--muted); text-decoration: none; font-size: 13.5px; margin-right: 14px; font-weight: 500; }
+    nav a.current, nav a:hover { color: var(--accent); }
+    .lang-switch {
+      display: inline-flex; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 3px; gap: 2px;
+    }
+    .lang-switch button {
+      border: 0; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 600;
+      padding: 5px 10px; border-radius: 6px; cursor: pointer;
+    }
+    .lang-switch button.active { background: var(--accent); color: #fff; }
+    h1 { font-size: 28px; margin: 32px 0 6px; letter-spacing: -0.02em; }
+    .updated { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+    .notice {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 20px; margin-bottom: 24px; font-size: 14px;
+    }
+    h2 { font-size: 18px; margin: 28px 0 10px; letter-spacing: -0.01em; }
+    p, li { font-size: 14.5px; }
+    ul { padding-left: 20px; }
+    footer {
+      margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border);
+      font-size: 12.5px; color: var(--muted);
+    }
+    [data-lang] { display: none; }
+    html[data-active-lang="en"] [data-lang="en"] { display: block; }
+    html[data-active-lang="zh"] [data-lang="zh"] { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="nav-left">
+        <a class="brand" href="../"><span class="logo">F</span><span>Fastore</span></a>
+        <nav>
+          <a href="../privacy/">Privacy</a>
+          <a href="../support/">Support</a>
+          <a class="current" href="../terms/">Terms</a>
+        </nav>
+      </div>
+      <div class="lang-switch">
+        <button id="btn-en" onclick="setLang('en')">English</button>
+        <button id="btn-zh" onclick="setLang('zh')">简体中文</button>
+      </div>
+    </header>
+
+    <main>
+      <div data-lang="en">
+        <h1>Terms of Use</h1>
+        <div class="updated">Effective Date: December 14, 2026</div>
+        <div class="notice">
+          <strong>Independent Third-Party Notice:</strong> Fastore is an independent third-party macOS studio for App Store Connect. It is not affiliated with, sponsored by, or endorsed by Apple Inc.
+        </div>
+
+        <h2>1. License &amp; Acceptable Use</h2>
+        <p>When downloaded from the Mac App Store, your use of Fastore is governed by Apple's Standard Licensed Application End User License Agreement (EULA) in addition to these Terms. You agree to use Fastore only with App Store Connect accounts and apps you are authorized to manage.</p>
+
+        <h2>2. User Responsibility for App Store Actions</h2>
+        <p>Fastore provides Plan &amp; Diff review, policy checks, and automatic snapshots to help prevent accidental changes. However, you remain solely responsible for reviewing all metadata, media assets, builds, customer review replies, and App Review submissions before confirming any action sent to Apple.</p>
+
+        <h2>3. Third-Party Services (Apple &amp; BYOK AI)</h2>
+        <ul>
+          <li>Fastore connects directly to Apple's official App Store Connect API. Availability and rate limits of Apple APIs are governed by Apple's developer agreements.</li>
+          <li>If you choose to connect a third-party AI provider using your own API key (BYOK), any usage fees, content policies, and terms of service are strictly between you and that provider.</li>
+        </ul>
+
+        <h2>4. Disclaimer &amp; Limitation of Liability</h2>
+        <p>Fastore is provided "as is" without warranties of any kind, express or implied. To the maximum extent permitted by applicable law, the developer of Fastore shall not be liable for any indirect, incidental, or consequential damages, including App Store rejections, release delays, or third-party API outages.</p>
+
+        <h2>5. Updates to These Terms</h2>
+        <p>We may update these Terms periodically to reflect product or legal changes. Continued use of Fastore after updates constitutes acceptance of the revised Terms.</p>
+      </div>
+
+      <div data-lang="zh">
+        <h1>服务条款</h1>
+        <div class="updated">生效日期：2026 年 12 月 14 日</div>
+        <div class="notice">
+          <strong>独立第三方声明：</strong>Fastore 是面向 App Store Connect 的独立第三方 macOS 工具，与 Apple Inc. 不存在任何隶属、赞助或官方背书关系。
+        </div>
+
+        <h2>一、使用许可与合规范围</h2>
+        <p>通过 Mac App Store 获取 Fastore 时，除本条款外，你的使用行为同样适用 Apple 标准许可应用程序最终用户许可协议（Standard EULA）。你承诺仅对你合法拥有或获得授权的 App Store Connect 账号及应用使用本软件。</p>
+
+        <h2>二、商店操作与提审责任</h2>
+        <p>Fastore 提供 Plan &amp; Diff 推送前审查、合规红线校验及自动备份快照以降低误操作风险；但你在确认推送元数据、同步素材、回复用户评论或提交 App Store 审核前，仍需自行核验全部内容的准确性与合规性，并承担相应责任。</p>
+
+        <h2>三、第三方服务（Apple 与 BYOK AI）</h2>
+        <ul>
+          <li>Fastore 直接调用 Apple 官方 App Store Connect API，其接口可用性与规范受 Apple 开发者协议约束。</li>
+          <li>如你选择配置自有密钥（BYOK）接入第三方 AI 服务，由此产生的费用、数据条款与服务质量由你与所选服务商各自约定。</li>
+        </ul>
+
+        <h2>四、免责声明与责任限制</h2>
+        <p>Fastore 按“现状”提供，不作任何明示或默示担保。在适用法律允许的最大范围内，Fastore 开发者不对任何间接、附带或后果性损失（包括但不限于 App Store 审核被拒、发布延期或第三方接口故障）承担赔偿责任。</p>
+
+        <h2>五、条款更新</h2>
+        <p>我们可能随产品演进或合规要求适时修订本条款。修订生效后继续使用 Fastore 即视为你接受更新后的条款。</p>
+      </div>
+    </main>
+
+    <footer>
+      <div data-lang="en">App Store, App Store Connect, TestFlight, and macOS are trademarks of Apple Inc.</div>
+      <div data-lang="zh">App Store、App Store Connect、TestFlight 与 macOS 均为 Apple Inc. 的注册商标。</div>
+    </footer>
+  </div>
+  <script>
+    function setLang(lang) {
+      document.documentElement.setAttribute('data-active-lang', lang);
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+      try { localStorage.setItem('fastore_lang', lang); } catch (_) {}
+    }
+    (function init() {
+      var saved = null;
+      try { saved = localStorage.getItem('fastore_lang'); } catch (_) {}
+      var pref = saved || ((navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en');
+      setLang(pref);
+    })();
+  </script>
+</body>
+</html>

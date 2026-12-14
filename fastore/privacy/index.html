@@ -67,6 +67,7 @@
     h2 { font-size: 18px; margin: 30px 0 10px; letter-spacing: -0.01em; }
     p, li { font-size: 14.5px; }
     ul { padding-left: 20px; }
+    ul ul { margin-top: 6px; margin-bottom: 8px; }
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;
       background: var(--surface); padding: 2px 6px; border-radius: 5px;
@@ -116,18 +117,27 @@
         </ul>
 
         <h2>3. Optional Third-Party AI Providers (BYOK)</h2>
-        <p>Fastore provides optional Bring-Your-Own-Key (BYOK) AI translation and drafting features (such as OpenAI, Anthropic, Google Gemini, or a custom OpenAI-compatible endpoint):</p>
+        <p>Fastore provides optional Bring-Your-Own-Key (BYOK) AI translation and drafting features supporting official API providers (OpenAI, Anthropic, Google Gemini) or an optional user-specified custom OpenAI-compatible endpoint:</p>
         <ul>
-          <li>This feature is disabled by default until you explicitly configure your own API key and confirm consent before sending data.</li>
-          <li>Your AI API key is stored locally in macOS Keychain.</li>
-          <li>When you actively trigger AI translation or drafting, only the selected App Store metadata text (such as release notes, descriptions, or customer review text) is sent directly from your Mac to your chosen AI provider. Fastore never proxies or logs these payloads.</li>
-          <li>Before choosing a third-party AI provider, you are responsible for ensuring that provider offers data protection safeguards equivalent to or stronger than this Policy. Processing, retention, and deletion of requests sent to your chosen provider are governed by that provider's privacy policy and account console (for example, via OpenAI, Anthropic, or Google AI account data controls). Changing your AI provider or custom endpoint revokes prior consent and requires fresh confirmation before any request is sent.</li>
+          <li><strong>Disabled by Default &amp; Explicit Consent</strong>: This feature is disabled by default until you explicitly configure your own API key and confirm consent before sending data.</li>
+          <li><strong>Local Keychain Storage</strong>: Your AI API key is stored locally in macOS Keychain.</li>
+          <li><strong>Minimal Direct Payload</strong>: When you actively trigger AI translation or drafting, only the selected App Store metadata text (such as release notes, descriptions, or customer review text) is sent directly from your Mac to your chosen AI provider over HTTPS. Fastore never proxies, inspects, or logs these payloads.</li>
+          <li><strong>Data Protection &amp; Equivalent Safeguards</strong>: Fastore integrates only vetted commercial API providers whose published API data policies provide data protection equivalent to or stronger than this Policy (standard API inputs are not used to train foundation models by default, are encrypted in transit, and include documented retention and deletion controls):
+            <ul>
+              <li><a href="https://openai.com/enterprise-privacy/" target="_blank" rel="noopener">OpenAI API Data Privacy &amp; Controls</a></li>
+              <li><a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic Commercial &amp; API Privacy Policy</a></li>
+              <li><a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Google Gemini API Terms &amp; Data Controls</a></li>
+            </ul>
+            If you instead configure a self-hosted or custom OpenAI-compatible endpoint, requests are sent directly from your Mac solely to the URL you specify after explicit per-endpoint disclosure and consent; retention and deletion for that endpoint are managed directly by you or that endpoint's operator.
+          </li>
+          <li><strong>Automatic Consent Revocation on Destination Change</strong>: Switching your AI provider or custom endpoint immediately revokes all prior AI consent and requires fresh explicit confirmation before any new request is sent (even if you later switch back to an earlier provider).</li>
         </ul>
 
         <h2>4. Data Retention, Deletion &amp; Revocation</h2>
         <p>Because Fastore stores data exclusively on your Mac, you have complete and immediate control:</p>
         <ul>
-          <li><strong>Delete Credentials</strong>: Remove any App Store Connect key or AI API key anytime in <em>Fastore → Settings</em> (including the dedicated Delete AI Key action) to immediately remove it from macOS Keychain and revoke AI consent.</li>
+          <li><strong>Delete Credentials &amp; Revoke AI Authorization</strong>: Remove any App Store Connect key anytime, or use <em>Revoke Consent</em> / <em>Delete AI Key</em> in <em>Fastore → Settings</em>. Deleting your AI key immediately revokes all AI authorization, blocks any pending or future AI requests, disables AI features, and removes the API key from macOS Keychain.</li>
+          <li><strong>Third-Party AI Data Retention &amp; Deletion</strong>: Processing, short-term abuse-monitoring retention, and deletion of metadata payloads sent to OpenAI, Anthropic, or Google Gemini are governed by their respective API privacy policies linked above and can be managed directly through your account console with that provider.</li>
           <li><strong>Revoke Folder Access &amp; Optional GitOps Files</strong>: Unbind any optional GitOps repository folder in the toolbar mode menu to immediately clear its Security-Scoped Bookmark. Note that if you enabled optional GitOps mode, mirrored metadata and policy files reside inside your own repository's <code>.fastore/</code> folder and remain there until you delete them from your repository.</li>
           <li><strong>Revoke API Access at Apple</strong>: You may revoke your API key at any time in <a href="https://appstoreconnect.apple.com/access/integrations/api" target="_blank" rel="noopener">App Store Connect → Users and Access → Integrations</a>.</li>
           <li><strong>Full Local Removal</strong>: Uninstalling Fastore and removing its sandboxed Application Support container deletes all sandboxed drafts, snapshots, and audit logs. To also remove optional GitOps copies or third-party AI request history, delete your local <code>.fastore/</code> folder and manage data retention directly in your chosen AI provider's dashboard.</li>
@@ -155,18 +165,27 @@
         </ul>
 
         <h2>三、可选的第三方 AI 服务（BYOK 自带密钥）</h2>
-        <p>Fastore 提供可选的 BYOK（自带密钥）多语言翻译与回复辅助能力（支持 OpenAI、Anthropic、Google Gemini 或自定义兼容接口）：</p>
+        <p>Fastore 提供可选的 BYOK（自带密钥）多语言翻译与回复辅助能力，内置支持 OpenAI、Anthropic、Google Gemini 官方 API，亦支持用户自填自定义 OpenAI 兼容接口地址：</p>
         <ul>
-          <li>该功能默认关闭，仅在你主动配置自己的 API Key 并在首次发送前明确阅读确认同意后才会启用。</li>
-          <li>你的 AI API Key 仅加密保存在本机 macOS 钥匙串中。</li>
-          <li>当你主动触发翻译或拟稿时，仅被选中的商店元数据文本（如更新说明、应用描述或评论内容）会从你的 Mac 直接发送至你自选的第三方 AI 服务商；Fastore 绝不中转、记录或留存这些请求。</li>
-          <li>在选择第三方 AI 服务商前，请你确认该服务商提供与本政策同等或更高标准的数据保护措施；已发送至第三方服务商的请求处理、数据保留与删除权利，受该服务商隐私政策约束并可通过其官方账号控制台（如 OpenAI、Anthropic 或 Google AI 控制台）直接行使。当你切换服务商或自定义接口地址时，原有授权将自动失效并在发送前重新请求你的显式同意。</li>
+          <li><strong>默认关闭与显式同意</strong>：该功能默认关闭，仅在你主动配置自己的 API Key 并在发送前明确阅读并确认同意后才会启用。</li>
+          <li><strong>本地钥匙串存储</strong>：你的 AI API Key 仅加密保存在本机 macOS 钥匙串中。</li>
+          <li><strong>最小化直连发送</strong>：当你主动触发翻译或拟稿时，仅被选中的商店元数据文本（如更新说明、应用描述或评论内容）会经由 HTTPS 从你的 Mac 直连发送至你指定的 AI 服务商；Fastore 绝不中转、查看或留存这些请求。</li>
+          <li><strong>第三方数据保护与同等保护说明</strong>：Fastore 内置对接的官方商业 API 服务商均公开承诺不默认使用 API 请求数据训练基础模型、全程传输加密并提供明确的数据保留与删除控制，符合与本政策同等或更高标准的数据保护要求：
+            <ul>
+              <li><a href="https://openai.com/enterprise-privacy/" target="_blank" rel="noopener">OpenAI API 数据隐私与控制说明</a></li>
+              <li><a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic 商业与 API 隐私政策</a></li>
+              <li><a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Google Gemini API 条款与数据控制</a></li>
+            </ul>
+            若你选择自行配置私有部署或自定义 OpenAI 兼容接口，请求将在你针对该接口地址完成显式确认后从本机直连至你指定的地址，其数据保留与删除由你或对应接口运营方直接管理。
+          </li>
+          <li><strong>切换目的地即撤销旧授权</strong>：当你切换 AI 服务商或修改自定义接口地址时，此前全部 AI 授权将立即失效，后续发起任何请求前均须重新确认同意（即使切换回此前使用过的服务商亦需重新确认）。</li>
         </ul>
 
         <h2>四、数据保留、删除与权限撤销</h2>
         <p>Fastore 自身存储的数据均位于你的 Mac 本地，你可以随时自主删除或撤销授权：</p>
         <ul>
-          <li><strong>删除凭据</strong>：在 <em>Fastore → 设置</em> 中随时删除任意 ASC API Key 或使用「删除 AI 密钥」操作，立即从 macOS 钥匙串清除密钥并撤回 AI 发送授权。</li>
+          <li><strong>删除凭据与撤回 AI 授权</strong>：在 <em>Fastore → 设置</em> 中可随时删除任意 ASC API Key，或点击「撤回同意」／「删除 AI 密钥」。删除 AI 密钥将立即撤回全部 AI 发送授权、阻断正在等待或后续发起的 AI 请求、关闭 AI 功能并从 macOS 钥匙串清除密钥。</li>
+          <li><strong>第三方 AI 服务商处的数据保留与删除</strong>：已发送至 OpenAI、Anthropic 或 Google Gemini API 的文本内容，其处理、短期滥用监测保留期及删除权利均受上述各服务商官方 API 隐私政策约束，并可在对应服务商账号控制台中直接行使。</li>
           <li><strong>撤销目录授权与可选 GitOps 文件</strong>：点击顶栏工作模式菜单中的「解绑目录」，即可立即清除对应的 Security-Scoped Bookmark 授权书签。请注意，若你启用了可选 GitOps 模式，镜像到你本地代码仓库 <code>.fastore/</code> 目录下的文件会保留在你的仓库中，如需清除请直接在对应仓库内删除该目录。</li>
           <li><strong>在 Apple 端吊销密钥</strong>：你可随时前往 <a href="https://appstoreconnect.apple.com/access/integrations/api" target="_blank" rel="noopener">App Store Connect → 用户和访问 → 集成</a> 撤销对应的 API 密钥。</li>
           <li><strong>彻底清除本地数据</strong>：卸载 Fastore 并删除其沙盒容器目录即可清除所有沙盒内的草稿、快照与审计记录；如同时使用了可选 GitOps 镜像或第三方 BYOK AI 服务，请一并在本地仓库删除 <code>.fastore/</code> 目录并在所选 AI 服务商后台管理数据保留与删除。</li>

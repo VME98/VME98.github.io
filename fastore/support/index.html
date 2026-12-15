@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Support &amp; Documentation — Fastore</title>
+  <title>Support & Documentation — Fastore</title>
   <style>
     :root {
       --bg: #ffffff;
@@ -12,6 +12,8 @@
       --text: #1d1d1f;
       --muted: #6e6e73;
       --accent: #4f63ff;
+      --accent-soft: rgba(79, 99, 255, 0.10);
+      --emerald: #199a5c;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -21,18 +23,20 @@
         --text: #f5f5f7;
         --muted: #a1a1a6;
         --accent: #6c7dff;
+        --accent-soft: rgba(108, 125, 255, 0.14);
+        --emerald: #32c97d;
       }
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", "Helvetica Neue", sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 820px; margin: 0 auto; padding: 36px 24px 72px; }
+    .container { max-width: 840px; margin: 0 auto; padding: 36px 24px 72px; }
     header {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
       padding-bottom: 20px; border-bottom: 1px solid var(--border); gap: 16px;
@@ -40,23 +44,45 @@
     .nav-left { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; font-weight: 700; }
     .logo {
-      width: 30px; height: 30px; border-radius: 8px;
+      width: 32px; height: 32px; border-radius: 9px;
       background: linear-gradient(135deg, #4f63ff, #8b5cf6);
-      color: #fff; font-weight: 700; font-size: 15px; display: grid; place-items: center;
+      color: #fff; font-weight: 700; font-size: 16px; display: grid; place-items: center;
     }
+    .brand-title { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
     nav a { color: var(--muted); text-decoration: none; font-size: 13.5px; margin-right: 14px; font-weight: 500; }
     nav a.current, nav a:hover { color: var(--accent); }
-    .lang-switch {
-      display: inline-flex; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 8px; padding: 3px; gap: 2px;
+    .lang-picker {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 4px 10px;
     }
-    .lang-switch button {
-      border: 0; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 600;
-      padding: 5px 10px; border-radius: 6px; cursor: pointer;
+    .lang-picker select {
+      border: 0; background: transparent; color: var(--text);
+      font-size: 13px; font-weight: 600; cursor: pointer; outline: none;
     }
-    .lang-switch button.active { background: var(--accent); color: #fff; }
     h1 { font-size: 28px; margin: 32px 0 8px; letter-spacing: -0.02em; }
-    .lead { font-size: 15px; color: var(--muted); margin-bottom: 28px; }
+    .updated { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+    .lead { color: var(--muted); font-size: 15.5px; margin: 0 0 28px; }
+    .summary, .notice {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 20px; margin-bottom: 28px; font-size: 14.5px;
+    }
+    .summary strong { color: var(--emerald); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 24px; }
+    .card {
+      display: block; text-decoration: none; color: inherit;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px; transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card h2 { font-size: 16px; margin: 0 0 8px; }
+    .card p { font-size: 13.5px; color: var(--muted); margin: 0; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 600; color: var(--emerald);
+      background: rgba(25, 154, 92, 0.12); padding: 4px 10px; border-radius: 999px;
+    }
     .faq-item {
       background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
       padding: 16px 20px; margin-bottom: 14px;
@@ -67,17 +93,43 @@
       margin-top: 28px; padding: 20px; border-radius: 14px;
       border: 1px solid var(--border); background: var(--surface);
     }
+    h2 { font-size: 18px; margin: 28px 0 10px; letter-spacing: -0.01em; }
+    p, li { font-size: 14.5px; }
+    ul { padding-left: 20px; }
+    ul ul { margin-top: 6px; margin-bottom: 8px; }
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;
       background: rgba(127, 127, 127, 0.14); padding: 2px 6px; border-radius: 5px;
     }
+    a { color: var(--accent); }
+    .brand, .card, nav a { color: inherit; }
     footer {
       margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border);
       font-size: 12.5px; color: var(--muted);
     }
     [data-lang] { display: none; }
+    html:not([data-active-lang]) [data-lang="en"] { display: block; }
+    html:not([data-active-lang]) span[data-lang="en"] { display: inline; }
     html[data-active-lang="en"] [data-lang="en"] { display: block; }
-    html[data-active-lang="zh"] [data-lang="zh"] { display: block; }
+    html[data-active-lang="en"] span[data-lang="en"] { display: inline; }
+    html[data-active-lang="zh-Hans"] [data-lang="zh-Hans"] { display: block; }
+    html[data-active-lang="zh-Hans"] span[data-lang="zh-Hans"] { display: inline; }
+    html[data-active-lang="zh-Hant"] [data-lang="zh-Hant"] { display: block; }
+    html[data-active-lang="zh-Hant"] span[data-lang="zh-Hant"] { display: inline; }
+    html[data-active-lang="ja"] [data-lang="ja"] { display: block; }
+    html[data-active-lang="ja"] span[data-lang="ja"] { display: inline; }
+    html[data-active-lang="ko"] [data-lang="ko"] { display: block; }
+    html[data-active-lang="ko"] span[data-lang="ko"] { display: inline; }
+    html[data-active-lang="de"] [data-lang="de"] { display: block; }
+    html[data-active-lang="de"] span[data-lang="de"] { display: inline; }
+    html[data-active-lang="fr"] [data-lang="fr"] { display: block; }
+    html[data-active-lang="fr"] span[data-lang="fr"] { display: inline; }
+    html[data-active-lang="es"] [data-lang="es"] { display: block; }
+    html[data-active-lang="es"] span[data-lang="es"] { display: inline; }
+    html[data-active-lang="pt-BR"] [data-lang="pt-BR"] { display: block; }
+    html[data-active-lang="pt-BR"] span[data-lang="pt-BR"] { display: inline; }
+    html[data-active-lang="it"] [data-lang="it"] { display: block; }
+    html[data-active-lang="it"] span[data-lang="it"] { display: inline; }
   </style>
 </head>
 <body>
@@ -86,20 +138,31 @@
       <div class="nav-left">
         <a class="brand" href="../"><span class="logo">F</span><span>Fastore</span></a>
         <nav>
-          <a href="../privacy/">Privacy</a>
-          <a class="current" href="../support/">Support</a>
-          <a href="../terms/">Terms</a>
+          <a href="../privacy/"><span data-lang="en">Privacy</span><span data-lang="zh-Hans">隐私政策</span><span data-lang="zh-Hant">隱私權政策</span><span data-lang="ja">プライバシー</span><span data-lang="ko">개인정보</span><span data-lang="de">Datenschutz</span><span data-lang="fr">Confidentialité</span><span data-lang="es">Privacidad</span><span data-lang="pt-BR">Privacidade</span><span data-lang="it">Privacy</span></a>
+          <a class="current" href="../support/"><span data-lang="en">Support</span><span data-lang="zh-Hans">技术支持</span><span data-lang="zh-Hant">技術支援</span><span data-lang="ja">サポート</span><span data-lang="ko">지원</span><span data-lang="de">Support</span><span data-lang="fr">Assistance</span><span data-lang="es">Soporte</span><span data-lang="pt-BR">Suporte</span><span data-lang="it">Supporto</span></a>
+          <a href="../terms/"><span data-lang="en">Terms</span><span data-lang="zh-Hans">服务条款</span><span data-lang="zh-Hant">服務條款</span><span data-lang="ja">利用規約</span><span data-lang="ko">이용약관</span><span data-lang="de">Nutzungsbedingungen</span><span data-lang="fr">Conditions</span><span data-lang="es">Términos</span><span data-lang="pt-BR">Termos</span><span data-lang="it">Termini</span></a>
         </nav>
       </div>
-      <div class="lang-switch">
-        <button id="btn-en" onclick="setLang('en')">English</button>
-        <button id="btn-zh" onclick="setLang('zh')">简体中文</button>
-      </div>
+      <label class="lang-picker" aria-label="Language">
+        <span aria-hidden="true">🌐</span>
+        <select id="lang-select" onchange="setLang(this.value)">
+          <option value="en">English</option>
+          <option value="zh-Hans">简体中文</option>
+          <option value="zh-Hant">繁體中文</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="de">Deutsch</option>
+          <option value="fr">Français</option>
+          <option value="es">Español</option>
+          <option value="pt-BR">Português (Brasil)</option>
+          <option value="it">Italiano</option>
+        </select>
+      </label>
     </header>
 
     <main>
       <div data-lang="en">
-        <h1>Support &amp; Frequently Asked Questions</h1>
+<h1>Support &amp; Frequently Asked Questions</h1>
         <p class="lead">Everything you need to get started safely with Fastore on macOS.</p>
 
         <div class="faq-item">
@@ -123,8 +186,8 @@
         </div>
 
         <div class="faq-item">
-          <h2>5. What if a bound GitOps folder shows "Re-authorize"?</h2>
-          <p>If a local folder was moved or macOS invalidated its sandbox bookmark, click the amber workspace badge in the toolbar and re-select the folder to restore read/write access seamlessly.</p>
+          <h2>5. What if a bound GitOps folder shows &ldquo;Folder Access Expired&rdquo;?</h2>
+          <p>If a local folder was moved or macOS invalidated its sandbox bookmark, click <strong>Re-authorize Local Folder…</strong> directly on the error banner or toolbar badge to restore access seamlessly, or choose <strong>Switch to Cloud-Only Mode</strong> (your local files are never deleted).</p>
         </div>
 
         <div class="contact-box">
@@ -133,8 +196,8 @@
         </div>
       </div>
 
-      <div data-lang="zh">
-        <h1>技术支持与常见问题</h1>
+      <div data-lang="zh-Hans">
+<h1>技术支持与常见问题</h1>
         <p class="lead">快速上手 Fastore 的全部常见问题解答与支持方式。</p>
 
         <div class="faq-item">
@@ -158,8 +221,8 @@
         </div>
 
         <div class="faq-item">
-          <h2>5. 本地 GitOps 目录提示「需重新授权」怎么办？</h2>
-          <p>当本地目录被移动或系统书签失效时，点击窗口顶部栏的琥珀色模式提示，重新选择该目录即可无损恢复沙盒读写授权。</p>
+          <h2>5. 本地 GitOps 目录提示「目录权限已失效」怎么办？</h2>
+          <p>当本地目录被移动或系统书签失效时，直接在错误提示或顶部栏点击<strong>「重新授权本地目录…」</strong>重新选择该目录即可无损恢复授权；也可点击<strong>「切回纯云端模式」</strong>立即继续工作（绝不删除本地磁盘文件）。</p>
         </div>
 
         <div class="contact-box">
@@ -167,26 +230,337 @@
           <p style="margin-bottom:0;">如遇到使用问题或希望反馈建议，请发邮件至 <strong><a href="mailto:roseandpondel@gmail.com">roseandpondel@gmail.com</a></strong>，并附上你的 macOS 版本号与复现步骤。</p>
         </div>
       </div>
+
+      <div data-lang="zh-Hant">
+<h1>技術支援與常見問題</h1>
+        <p class="lead">快速安全上手 macOS 版 Fastore 所需的全部指南。</p>
+
+        <div class="faq-item">
+          <h2>1. 如何取得 App Store Connect API 金鑰（.p8）？</h2>
+          <p>登入 <a href="https://appstoreconnect.apple.com/access/integrations/api" target="_blank" rel="noopener">App Store Connect → 使用者和存取 → 整合 → 團隊金鑰</a>，建立權限為 <strong>App 管理（App Manager）</strong> 或 <strong>管理（Admin）</strong> 的金鑰，複製 Issuer ID 與 Key ID，並將下載的 <code>.p8</code> 檔案直接拖曳至 Fastore。</p>
+        </div>
+
+        <div class="faq-item">
+          <h2>2. 沒有 Apple 開發者帳號可以先體驗 Fastore 嗎？</h2>
+          <p>可以。在歡迎頁點擊「啟動示範工作台」（或隨時在 <em>設定 → 關於與法務</em> 開啟），即可完全離線體驗多語系文案編輯、3-Way 衝突檢視、Magic Upload 智慧分揀、模擬上傳建置與快照回復。</p>
+        </div>
+
+        <div class="faq-item">
+          <h2>3. 如何在 Mac App Store 沙盒內上傳 .ipa 或 .pkg？</h2>
+          <p>於 Xcode 透過 <em>Product → Archive → Distribute App → Custom → App Store Connect → Export</em>（或 CI 流程）匯出已簽署的 <code>.ipa</code>／<code>.pkg</code>，拖入 Fastore 的「建置與發佈」頁籤，Fastore 會直接透過 Apple 官方 Build Uploads REST API 分塊上傳。</p>
+        </div>
+
+        <div class="faq-item">
+          <h2>4. 必須綁定本機 Xcode 專案資料夾才能使用嗎？</h2>
+          <p>不需要。Fastore 預設採雲端優先架構，只需匯入 <code>.p8</code> 即可管理所有 iOS、macOS、visionOS 與 tvOS App；綁定本機資料夾啟用 <code>.fastore/</code> GitOps 同步為純可選功能。</p>
+        </div>
+
+        <div class="faq-item">
+          <h2>5. 已綁定的 GitOps 資料夾顯示「資料夾權限已失效」怎麼辦？</h2>
+          <p>若資料夾被移動或系統書籤失效，直接點擊錯誤頁或工具列上的<strong>「重新授權本機資料夾…」</strong>即可無損恢復，或點擊<strong>「切換回純雲端模式」</strong>立即繼續工作（絕不刪除本機檔案）。</p>
+        </div>
+
+        <div class="contact-box">
+          <h2 style="margin-top:0;">聯絡技術支援</h2>
+          <p style="margin-bottom:0;">需要協助或回報錯誤？請來信至 <strong><a href="mailto:roseandpondel@gmail.com">roseandpondel@gmail.com</a></strong>，並附上你的 macOS 版本與重現步驟。</p>
+        </div>
+      </div>
+
+      <div data-lang="ja">
+<h1>サポート・よくある質問（FAQ）</h1>
+        <p class="lead">macOS 版 Fastore を安全に使い始めるためのガイドです。</p>
+
+        <div class="faq-item">
+          <h2>1. App Store Connect API キー（.p8）の取得方法は？</h2>
+          <p><a href="https://appstoreconnect.apple.com/access/integrations/api" target="_blank" rel="noopener">App Store Connect → ユーザとアクセス → 統合 → チームキー</a> にサインインし、<strong>App Manager</strong> または <strong>Admin</strong> 権限で新しいキーを作成して Issuer ID と Key ID をコピーし、ダウンロードした <code>.p8</code> ファイルを Fastore にドラッグ＆ドロップします。</p>
+        </div>
+
+        <div class="faq-item">
+          <h2>2. Apple Developer アカウントを接続せずに試せますか？</h2>
+          <p>はい。ウェルカム画面の <strong>デモスタジオを起動</strong>（または <em>設定 → この App と法務情報</em>）から、多言語編集、Plan &amp; Diff 競合解決、Magic Upload、ビルド送信シミュレーション、スナップショット復元を完全オフラインで体験できます。</p>
+        </div>
+
+        <div class="faq-item">
+          <h2>3. Mac App Store サンドボックス内で .ipa / .pkg を送信するには？</h2>
+          <p>Xcode（<em>Product → Archive → Distribute App → Custom → App Store Connect → Export</em>）や CI から署名済み <code>.ipa</code>／<code>.pkg</code> を書き出し、Fastore の <strong>ビルドとリリース</strong> へドラッグします。Apple 公式の Build Uploads REST API により HTTPS で直接分割アップロードします。</p>
+        </div>
+
+        <div class="faq-item">
+          <h2>4. ローカルの Xcode リポジトリは必須ですか？</h2>
+          <p>不要です。Fastore はクラウドファースト設計のため、<code>.p8</code> キーを接続するだけで iOS・macOS・visionOS・tvOS の全アプリを管理できます。<code>.fastore/</code> の GitOps 同期は macOS Security-Scoped Bookmarks を使う任意機能です。</p>
+        </div>
+
+        <div class="faq-item">
+          <h2>5. 「フォルダへのアクセス期限切れ」と表示された場合は？</h2>
+          <p>フォルダ移動やブックマーク失効時は、エラー画面またはツールバーから <strong>ローカルフォルダを再認証…</strong> を選んで権限を復元するか、<strong>クラウド専用モードへ切替</strong> を選んでください（ローカルファイルは削除されません）。</p>
+        </div>
+
+        <div class="contact-box">
+          <h2 style="margin-top:0;">サポートへのお問い合わせ</h2>
+          <p style="margin-bottom:0;">お困りの点や不具合報告は、macOS バージョンと再現手順を添えて <strong><a href="mailto:roseandpondel@gmail.com">roseandpondel@gmail.com</a></strong> までご連絡ください。</p>
+        </div>
+      </div>
+
+      <div data-lang="ko">
+<h1>지원 및 자주 묻는 질문(FAQ)</h1>
+        <p class="lead">macOS에서 Fastore를 안전하게 시작하는 데 필요한 모든 안내입니다.</p>
+
+        <div class="faq-item">
+          <h2>1. App Store Connect API 키(.p8)는 어떻게 발급받나요?</h2>
+          <p><a href="https://appstoreconnect.apple.com/access/integrations/api" target="_blank" rel="noopener">App Store Connect → 사용자 및 액세스 → 통합 → 팀 키</a>에서 <strong>App Manager</strong> 또는 <strong>Admin</strong> 역할로 키를 생성한 뒤 Issuer ID와 Key ID를 복사하고 <code>.p8</code> 파일을 Fastore에 끌어다 놓으세요.</p>
+        </div>
+
+        <div class="faq-item">
+          <h2>2. Apple Developer 계정 없이 먼저 체험할 수 있나요?</h2>
+          <p>네. 시작 화면에서 <strong>데모 스튜디오 실행</strong>을 누르거나 <em>설정 → 정보 및 법무</em>에서 전환하면 다국어 편집, Plan &amp; Diff 충돌 해결, Magic Upload, 빌드 업로드 시뮬레이션 및 스냅샷 복원을 완전 오프라인으로 체험할 수 있습니다.</p>
+        </div>
+
+        <div class="faq-item">
+          <h2>3. Mac App Store 샌드박스에서 .ipa / .pkg를 어떻게 업로드하나요?</h2>
+          <p>Xcode(<em>Product → Archive → Distribute App → Custom → App Store Connect → Export</em>)나 CI에서 서명된 <code>.ipa</code> / <code>.pkg</code>를 내보낸 뒤 Fastore의 <strong>빌드 및 릴리스</strong> 탭으로 드래그하세요. 공식 App Store Connect Build Uploads REST API로 HTTPS 분할 업로드합니다.</p>
+        </div>
+
+        <div class="faq-item">
+          <h2>4. 로컬 Xcode 저장소가 꼭 필요한가요?</h2>
+          <p>아니요. Fastore는 클라우드 우선 구조로 <code>.p8</code> 키만 연결해도 모든 iOS, macOS, visionOS, tvOS 앱을 관리할 수 있습니다. <code>.fastore/</code> GitOps 폴더 연결은 선택 사항입니다.</p>
+        </div>
+
+        <div class="faq-item">
+          <h2>5. GitOps 폴더에 '폴더 접근 권한 만료'가 표시되면 어떻게 하나요?</h2>
+          <p>폴더가 이동되었거나 샌드박스 북마크가 만료된 경우 오류 배너나 도구 막대에서 <strong>로컬 폴더 다시 인증…</strong>을 눌러 복구하거나, <strong>클라우드 전용 모드로 전환</strong>을 선택하세요(로컬 파일은 절대 삭제되지 않습니다).</p>
+        </div>
+
+        <div class="contact-box">
+          <h2 style="margin-top:0;">지원팀 문의</h2>
+          <p style="margin-bottom:0;">도움이 필요하거나 버그를 제보하려면 macOS 버전과 재현 단계를 적어 <strong><a href="mailto:roseandpondel@gmail.com">roseandpondel@gmail.com</a></strong>으로 이메일을 보내주세요.</p>
+        </div>
+      </div>
+
+      <div data-lang="de">
+<h1>Support &amp; Häufige Fragen (FAQ)</h1>
+        <p class="lead">Alles für einen sicheren Start mit Fastore unter macOS.</p>
+
+        <div class="faq-item">
+          <h2>1. Wie erhalte ich einen App Store Connect API-Schlüssel (.p8)?</h2>
+          <p>Melden Sie sich bei <a href="https://appstoreconnect.apple.com/access/integrations/api" target="_blank" rel="noopener">App Store Connect → Benutzer und Zugriff → Integrationen → Team-Schlüssel</a> an, erstellen Sie einen Schlüssel mit der Rolle <strong>App-Manager</strong> oder <strong>Admin</strong>, kopieren Sie Issuer ID und Key ID und ziehen Sie die <code>.p8</code>-Datei in Fastore.</p>
+        </div>
+
+        <div class="faq-item">
+          <h2>2. Kann ich Fastore ohne Apple-Developer-Konto testen?</h2>
+          <p>Ja. Klicken Sie im Begrüßungsfenster auf <strong>Demo-Studio starten</strong> (oder jederzeit unter <em>Einstellungen → Über &amp; Rechtliches</em>), um Mehrsprachen-Bearbeitung, Plan &amp; Diff, Magic Upload, simulierte Uploads und Snapshot-Rollbacks vollständig offline zu testen.</p>
+        </div>
+
+        <div class="faq-item">
+          <h2>3. Wie lade ich .ipa- oder .pkg-Dateien in der App Sandbox hoch?</h2>
+          <p>Exportieren Sie Ihre signierte <code>.ipa</code>- oder <code>.pkg</code>-Datei aus Xcode (<em>Product → Archive → Distribute App → Custom → App Store Connect → Export</em>) oder CI und ziehen Sie sie in <strong>Builds &amp; Release</strong>. Fastore lädt sie per HTTPS direkt über Apples offizielle Build-Uploads-API hoch.</p>
+        </div>
+
+        <div class="faq-item">
+          <h2>4. Benötige ich ein lokales Xcode-Repository?</h2>
+          <p>Nein. Fastore funktioniert sofort Cloud-First – verbinden Sie einfach Ihren <code>.p8</code>-Schlüssel für iOS, macOS, visionOS und tvOS. Ein lokaler Ordner für <code>.fastore/</code>-GitOps ist rein optional.</p>
+        </div>
+
+        <div class="faq-item">
+          <h2>5. Was tun bei „Ordnerzugriff abgelaufen“?</h2>
+          <p>Klicken Sie direkt in der Fehlermeldung oder Symbolleiste auf <strong>Lokalen Ordner erneut autorisieren…</strong>, um den Zugriff wiederherzustellen, oder wählen Sie <strong>In den reinen Cloud-Modus wechseln</strong> (lokale Dateien werden niemals gelöscht).</p>
+        </div>
+
+        <div class="contact-box">
+          <h2 style="margin-top:0;">Support kontaktieren</h2>
+          <p style="margin-bottom:0;">Benötigen Sie Hilfe oder möchten einen Fehler melden? Schreiben Sie an <strong><a href="mailto:roseandpondel@gmail.com">roseandpondel@gmail.com</a></strong> mit Ihrer macOS-Version und den Schritten zur Reproduktion.</p>
+        </div>
+      </div>
+
+      <div data-lang="fr">
+<h1>Assistance et Foire aux questions</h1>
+        <p class="lead">Tout ce qu'il faut pour démarrer sereinement avec Fastore sur macOS.</p>
+
+        <div class="faq-item">
+          <h2>1. Comment obtenir une clé API App Store Connect (.p8) ?</h2>
+          <p>Connectez-vous à <a href="https://appstoreconnect.apple.com/access/integrations/api" target="_blank" rel="noopener">App Store Connect → Utilisateurs et accès → Intégrations → Clés d'équipe</a>, générez une clé avec le rôle <strong>Gestionnaire d'apps</strong> ou <strong>Admin</strong>, copiez l'Issuer ID et le Key ID, puis glissez le fichier <code>.p8</code> dans Fastore.</p>
+        </div>
+
+        <div class="faq-item">
+          <h2>2. Puis-je essayer Fastore sans compte Apple Developer ?</h2>
+          <p>Oui. Cliquez sur <strong>Lancer le studio Démo</strong> sur l'écran d'accueil (ou dans <em>Réglages → À propos et mentions</em>) pour explorer l'édition multilingue, Plan &amp; Diff, Magic Upload et la restauration par instantanés entièrement hors ligne.</p>
+        </div>
+
+        <div class="faq-item">
+          <h2>3. Comment envoyer un fichier .ipa ou .pkg dans l'App Sandbox ?</h2>
+          <p>Exportez votre fichier signé <code>.ipa</code> ou <code>.pkg</code> depuis Xcode (<em>Product → Archive → Distribute App → Custom → App Store Connect → Export</em>) ou votre CI, puis glissez-le dans <strong>Builds et publication</strong>. Fastore téléverse directement en HTTPS via l'API officielle Apple Build Uploads.</p>
+        </div>
+
+        <div class="faq-item">
+          <h2>4. Ai-je besoin d'un dépôt Xcode local ?</h2>
+          <p>Non. Fastore fonctionne d'emblée en mode Cloud-First : connectez votre clé <code>.p8</code> pour gérer vos apps iOS, macOS, visionOS et tvOS. Lier un dossier local pour GitOps (<code>.fastore/</code>) est entièrement facultatif.</p>
+        </div>
+
+        <div class="faq-item">
+          <h2>5. Que faire si un dossier GitOps affiche « Accès au dossier expiré » ?</h2>
+          <p>Cliquez directement sur <strong>Réautoriser le dossier local…</strong> dans la bannière d'erreur ou la barre d'outils pour restaurer l'accès, ou choisissez <strong>Passer en mode Cloud uniquement</strong> (vos fichiers locaux ne sont jamais supprimés).</p>
+        </div>
+
+        <div class="contact-box">
+          <h2 style="margin-top:0;">Contacter l'assistance</h2>
+          <p style="margin-bottom:0;">Besoin d'aide ou envie de signaler un bug ? Écrivez-nous à <strong><a href="mailto:roseandpondel@gmail.com">roseandpondel@gmail.com</a></strong> en précisant votre version de macOS et les étapes pour reproduire le problème.</p>
+        </div>
+      </div>
+
+      <div data-lang="es">
+<h1>Soporte y preguntas frecuentes</h1>
+        <p class="lead">Todo lo que necesitas para empezar con seguridad en Fastore para macOS.</p>
+
+        <div class="faq-item">
+          <h2>1. ¿Cómo obtengo una clave API de App Store Connect (.p8)?</h2>
+          <p>Inicia sesión en <a href="https://appstoreconnect.apple.com/access/integrations/api" target="_blank" rel="noopener">App Store Connect → Usuarios y acceso → Integraciones → Claves de equipo</a>, crea una clave con rol <strong>Gestor de apps</strong> o <strong>Admin</strong>, copia el Issuer ID y Key ID y arrastra el archivo <code>.p8</code> a Fastore.</p>
+        </div>
+
+        <div class="faq-item">
+          <h2>2. ¿Puedo probar Fastore sin conectar una cuenta de Apple Developer?</h2>
+          <p>Sí. Haz clic en <strong>Iniciar estudio Demo</strong> en la pantalla de bienvenida (o en <em>Ajustes → Acerca de y legal</em>) para explorar la edición multilingüe, Plan &amp; Diff, Magic Upload y la reversión de instantáneas totalmente sin conexión.</p>
+        </div>
+
+        <div class="faq-item">
+          <h2>3. ¿Cómo subo un .ipa o .pkg dentro del sandbox de Mac App Store?</h2>
+          <p>Exporta tu archivo firmado <code>.ipa</code> o <code>.pkg</code> desde Xcode (<em>Product → Archive → Distribute App → Custom → App Store Connect → Export</em>) o tu CI y arrástralo a <strong>Compilaciones y publicación</strong>. Fastore sube los fragmentos por HTTPS con la API oficial de Apple.</p>
+        </div>
+
+        <div class="faq-item">
+          <h2>4. ¿Necesito un repositorio local de Xcode para usar Fastore?</h2>
+          <p>No. Fastore funciona en modo nube desde el primer momento: basta con tu clave <code>.p8</code> para gestionar apps de iOS, macOS, visionOS y tvOS. Vincular una carpeta local para GitOps (<code>.fastore/</code>) es totalmente opcional.</p>
+        </div>
+
+        <div class="faq-item">
+          <h2>5. ¿Qué hago si una carpeta GitOps muestra «Acceso a la carpeta caducado»?</h2>
+          <p>Haz clic en <strong>Volver a autorizar carpeta local…</strong> en el aviso de error o en la barra superior para restaurar el permiso, o selecciona <strong>Cambiar a modo solo nube</strong> (tus archivos locales nunca se borran).</p>
+        </div>
+
+        <div class="contact-box">
+          <h2 style="margin-top:0;">Contactar con soporte</h2>
+          <p style="margin-bottom:0;">¿Necesitas ayuda o quieres informar de un error? Escríbenos a <strong><a href="mailto:roseandpondel@gmail.com">roseandpondel@gmail.com</a></strong> indicando tu versión de macOS y los pasos para reproducirlo.</p>
+        </div>
+      </div>
+
+      <div data-lang="pt-BR">
+<h1>Suporte e Perguntas Frequentes</h1>
+        <p class="lead">Tudo o que você precisa para começar com segurança no Fastore para macOS.</p>
+
+        <div class="faq-item">
+          <h2>1. Como obtenho uma chave API do App Store Connect (.p8)?</h2>
+          <p>Acesse <a href="https://appstoreconnect.apple.com/access/integrations/api" target="_blank" rel="noopener">App Store Connect → Usuários e Acesso → Integrações → Chaves da Equipe</a>, gere uma chave com permissão <strong>Gerente de Apps</strong> ou <strong>Admin</strong>, copie o Issuer ID e o Key ID e arraste o arquivo <code>.p8</code> para o Fastore.</p>
+        </div>
+
+        <div class="faq-item">
+          <h2>2. Posso testar o Fastore sem conectar uma conta Apple Developer?</h2>
+          <p>Sim. Clique em <strong>Iniciar Estúdio Demo</strong> na tela inicial (ou em <em>Ajustes → Sobre e Jurídico</em>) para explorar edição multilíngue, Plan &amp; Diff, Magic Upload e reversão por snapshots totalmente offline.</p>
+        </div>
+
+        <div class="faq-item">
+          <h2>3. Como envio um .ipa ou .pkg dentro do Sandbox da Mac App Store?</h2>
+          <p>Exporte seu <code>.ipa</code> ou <code>.pkg</code> assinado pelo Xcode (<em>Product → Archive → Distribute App → Custom → App Store Connect → Export</em>) ou CI e arraste para <strong>Builds e Lançamento</strong>. O Fastore envia por HTTPS usando a API oficial Build Uploads da Apple.</p>
+        </div>
+
+        <div class="faq-item">
+          <h2>4. Preciso de um repositório Xcode local para usar o Fastore?</h2>
+          <p>Não. O Fastore funciona em modo Cloud-First imediatamente: conecte sua chave <code>.p8</code> para gerenciar apps iOS, macOS, visionOS e tvOS. Vincular uma pasta local para GitOps (<code>.fastore/</code>) é totalmente opcional.</p>
+        </div>
+
+        <div class="faq-item">
+          <h2>5. O que fazer se uma pasta GitOps exibir “Acesso à pasta expirado”?</h2>
+          <p>Clique em <strong>Reautorizar pasta local…</strong> no banner de erro ou na barra superior para restaurar o acesso, ou escolha <strong>Alternar para modo somente nuvem</strong> (seus arquivos locais nunca são excluídos).</p>
+        </div>
+
+        <div class="contact-box">
+          <h2 style="margin-top:0;">Falar com o Suporte</h2>
+          <p style="margin-bottom:0;">Precisa de ajuda ou quer relatar um bug? Envie um e-mail para <strong><a href="mailto:roseandpondel@gmail.com">roseandpondel@gmail.com</a></strong> informando a versão do macOS e os passos para reproduzir.</p>
+        </div>
+      </div>
+
+      <div data-lang="it">
+<h1>Supporto e Domande Frequenti</h1>
+        <p class="lead">Tutto ciò che serve per iniziare in sicurezza con Fastore su macOS.</p>
+
+        <div class="faq-item">
+          <h2>1. Come ottengo una chiave API App Store Connect (.p8)?</h2>
+          <p>Accedi ad <a href="https://appstoreconnect.apple.com/access/integrations/api" target="_blank" rel="noopener">App Store Connect → Utenti e accesso → Integrazioni → Chiavi del team</a>, genera una chiave con ruolo <strong>App Manager</strong> o <strong>Admin</strong>, copia Issuer ID e Key ID e trascina il file <code>.p8</code> in Fastore.</p>
+        </div>
+
+        <div class="faq-item">
+          <h2>2. Posso provare Fastore senza un account Apple Developer?</h2>
+          <p>Sì. Fai clic su <strong>Avvia Studio Demo</strong> nella schermata di benvenuto (o in <em>Impostazioni → Info e note legali</em>) per provare modifica multilingua, Plan &amp; Diff, Magic Upload e ripristino snapshot completamente offline.</p>
+        </div>
+
+        <div class="faq-item">
+          <h2>3. Come carico un file .ipa o .pkg nella Sandbox del Mac App Store?</h2>
+          <p>Esporta il tuo file firmato <code>.ipa</code> o <code>.pkg</code> da Xcode (<em>Product → Archive → Distribute App → Custom → App Store Connect → Export</em>) o dalla CI, poi trascinalo in <strong>Build e rilascio</strong>. Fastore carica direttamente via HTTPS con l'API ufficiale Apple Build Uploads.</p>
+        </div>
+
+        <div class="faq-item">
+          <h2>4. Serve un repository Xcode locale per usare Fastore?</h2>
+          <p>No. Fastore funziona subito in modalità Cloud-First: collega la chiave <code>.p8</code> per gestire tutte le app iOS, macOS, visionOS e tvOS. Collegare una cartella locale per GitOps (<code>.fastore/</code>) è del tutto facoltativo.</p>
+        </div>
+
+        <div class="faq-item">
+          <h2>5. Cosa fare se una cartella GitOps mostra «Accesso alla cartella scaduto»?</h2>
+          <p>Fai clic su <strong>Riautorizza cartella locale…</strong> direttamente nel banner di errore o nella barra superiore per ripristinare l'accesso, oppure scegli <strong>Passa alla modalità solo cloud</strong> (i tuoi file locali non vengono mai eliminati).</p>
+        </div>
+
+        <div class="contact-box">
+          <h2 style="margin-top:0;">Contatta il supporto</h2>
+          <p style="margin-bottom:0;">Hai bisogno di aiuto o vuoi segnalare un bug? Scrivici a <strong><a href="mailto:roseandpondel@gmail.com">roseandpondel@gmail.com</a></strong> indicando la versione di macOS e i passaggi per riprodurlo.</p>
+        </div>
+      </div>
     </main>
 
     <footer>
       <div data-lang="en">Fastore is an independent third-party studio for App Store Connect and is not affiliated with or endorsed by Apple Inc.</div>
-      <div data-lang="zh">Fastore 是面向 App Store Connect 的独立第三方工具，与 Apple Inc. 无任何隶属或背书关系。</div>
+      <div data-lang="zh-Hans">Fastore 是面向 App Store Connect 的独立第三方工具，与 Apple Inc. 无任何隶属或背书关系。</div>
+      <div data-lang="zh-Hant">Fastore 是專為 App Store Connect 打造的獨立第三方工具，與 Apple Inc. 無任何隸屬或背書關係。</div>
+      <div data-lang="ja">Fastore は App Store Connect 向けの独立したサードパーティ製ツールであり、Apple Inc. とは一切関係ありません。</div>
+      <div data-lang="ko">Fastore는 App Store Connect용 독립 서드파티 스튜디오이며 Apple Inc.와 제휴하거나 보증받지 않았습니다.</div>
+      <div data-lang="de">Fastore ist ein unabhängiges Drittanbieter-Studio für App Store Connect und steht in keiner Verbindung zu Apple Inc.</div>
+      <div data-lang="fr">Fastore est un studio tiers indépendant pour App Store Connect, sans affiliation ni approbation d'Apple Inc.</div>
+      <div data-lang="es">Fastore es un estudio independiente de terceros para App Store Connect y no está afiliado ni respaldado por Apple Inc.</div>
+      <div data-lang="pt-BR">O Fastore é um estúdio independente de terceiros para o App Store Connect, sem afiliação nem endosso da Apple Inc.</div>
+      <div data-lang="it">Fastore è uno studio indipendente di terze parti per App Store Connect e non è affiliato né approvato da Apple Inc.</div>
     </footer>
   </div>
   <script>
+    var SUPPORTED = ["en","zh-Hans","zh-Hant","ja","ko","de","fr","es","pt-BR","it"];
+    function normalizeLang(raw) {
+      if (!raw) return null;
+      var s = String(raw).trim();
+      var lower = s.toLowerCase();
+      if (lower === "zh" || lower === "zh-cn" || lower === "zh-sg" || lower.indexOf("zh-hans") === 0) return "zh-Hans";
+      if (lower === "zh-tw" || lower === "zh-hk" || lower === "zh-mo" || lower.indexOf("zh-hant") === 0) return "zh-Hant";
+      if (lower.indexOf("ja") === 0) return "ja";
+      if (lower.indexOf("ko") === 0) return "ko";
+      if (lower.indexOf("de") === 0) return "de";
+      if (lower.indexOf("fr") === 0) return "fr";
+      if (lower.indexOf("es") === 0) return "es";
+      if (lower.indexOf("pt") === 0) return "pt-BR";
+      if (lower.indexOf("it") === 0) return "it";
+      if (lower.indexOf("en") === 0) return "en";
+      return SUPPORTED.indexOf(s) >= 0 ? s : null;
+    }
     function setLang(lang) {
-      document.documentElement.setAttribute('data-active-lang', lang);
-      document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
-      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-      document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
-      try { localStorage.setItem('fastore_lang', lang); } catch (_) {}
+      var code = normalizeLang(lang) || "en";
+      document.documentElement.setAttribute("data-active-lang", code);
+      document.documentElement.lang = code;
+      var sel = document.getElementById("lang-select");
+      if (sel && sel.value !== code) sel.value = code;
+      try { localStorage.setItem("fastore_lang", code); } catch (_) {}
     }
     (function init() {
+      var queryLang = null;
+      try {
+        var params = new URLSearchParams(window.location.search);
+        queryLang = normalizeLang(params.get("lang"));
+      } catch (_) {}
       var saved = null;
-      try { saved = localStorage.getItem('fastore_lang'); } catch (_) {}
-      var pref = saved || ((navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en');
-      setLang(pref);
+      try { saved = normalizeLang(localStorage.getItem("fastore_lang")); } catch (_) {}
+      var browser = normalizeLang(navigator.language || (navigator.languages && navigator.languages[0]));
+      setLang(queryLang || saved || browser || "en");
     })();
   </script>
 </body>

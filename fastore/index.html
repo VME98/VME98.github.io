@@ -30,37 +30,45 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", "Helvetica Neue", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 820px; margin: 0 auto; padding: 36px 24px 72px; }
+    .container { max-width: 840px; margin: 0 auto; padding: 36px 24px 72px; }
     header {
-      display: flex; align-items: center; justify-content: space-between;
-      padding-bottom: 24px; border-bottom: 1px solid var(--border); gap: 16px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      padding-bottom: 20px; border-bottom: 1px solid var(--border); gap: 16px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .nav-left { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; font-weight: 700; }
     .logo {
-      width: 36px; height: 36px; border-radius: 10px;
+      width: 32px; height: 32px; border-radius: 9px;
       background: linear-gradient(135deg, #4f63ff, #8b5cf6);
-      color: #fff; font-weight: 700; font-size: 18px;
-      display: grid; place-items: center;
+      color: #fff; font-weight: 700; font-size: 16px; display: grid; place-items: center;
     }
     .brand-title { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
     .brand-sub { font-size: 12px; color: var(--muted); }
-    .lang-switch {
-      display: inline-flex; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 8px; padding: 3px; gap: 2px;
+    nav a { color: var(--muted); text-decoration: none; font-size: 13.5px; margin-right: 14px; font-weight: 500; }
+    nav a.current, nav a:hover { color: var(--accent); }
+    .lang-picker {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 4px 10px;
     }
-    .lang-switch button {
-      border: 0; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 600;
-      padding: 5px 10px; border-radius: 6px; cursor: pointer;
+    .lang-picker select {
+      border: 0; background: transparent; color: var(--text);
+      font-size: 13px; font-weight: 600; cursor: pointer; outline: none;
     }
-    .lang-switch button.active { background: var(--accent); color: #fff; }
-    h1 { font-size: 28px; margin: 36px 0 10px; letter-spacing: -0.02em; }
+    h1 { font-size: 28px; margin: 32px 0 8px; letter-spacing: -0.02em; }
+    .updated { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
     .lead { color: var(--muted); font-size: 15.5px; margin: 0 0 28px; }
+    .summary, .notice {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 20px; margin-bottom: 28px; font-size: 14.5px;
+    }
+    .summary strong { color: var(--emerald); }
     .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 24px; }
     .card {
       display: block; text-decoration: none; color: inherit;
@@ -75,14 +83,53 @@
       font-size: 12px; font-weight: 600; color: var(--emerald);
       background: rgba(25, 154, 92, 0.12); padding: 4px 10px; border-radius: 999px;
     }
+    .faq-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px 20px; margin-bottom: 14px;
+    }
+    .faq-item h2 { font-size: 15.5px; margin: 0 0 6px; }
+    .faq-item p { font-size: 14px; color: var(--muted); margin: 0; }
+    .contact-box {
+      margin-top: 28px; padding: 20px; border-radius: 14px;
+      border: 1px solid var(--border); background: var(--surface);
+    }
+    h2 { font-size: 18px; margin: 28px 0 10px; letter-spacing: -0.01em; }
+    p, li { font-size: 14.5px; }
+    ul { padding-left: 20px; }
+    ul ul { margin-top: 6px; margin-bottom: 8px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;
+      background: rgba(127, 127, 127, 0.14); padding: 2px 6px; border-radius: 5px;
+    }
+    a { color: var(--accent); }
+    .brand, .card, nav a { color: inherit; }
     footer {
       margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border);
       font-size: 12.5px; color: var(--muted);
     }
     [data-lang] { display: none; }
+    html:not([data-active-lang]) [data-lang="en"] { display: block; }
+    html:not([data-active-lang]) span[data-lang="en"] { display: inline; }
     html[data-active-lang="en"] [data-lang="en"] { display: block; }
-    html[data-active-lang="zh"] [data-lang="zh"] { display: block; }
-    html[data-active-lang="en"] span[data-lang="en"], html[data-active-lang="zh"] span[data-lang="zh"] { display: inline; }
+    html[data-active-lang="en"] span[data-lang="en"] { display: inline; }
+    html[data-active-lang="zh-Hans"] [data-lang="zh-Hans"] { display: block; }
+    html[data-active-lang="zh-Hans"] span[data-lang="zh-Hans"] { display: inline; }
+    html[data-active-lang="zh-Hant"] [data-lang="zh-Hant"] { display: block; }
+    html[data-active-lang="zh-Hant"] span[data-lang="zh-Hant"] { display: inline; }
+    html[data-active-lang="ja"] [data-lang="ja"] { display: block; }
+    html[data-active-lang="ja"] span[data-lang="ja"] { display: inline; }
+    html[data-active-lang="ko"] [data-lang="ko"] { display: block; }
+    html[data-active-lang="ko"] span[data-lang="ko"] { display: inline; }
+    html[data-active-lang="de"] [data-lang="de"] { display: block; }
+    html[data-active-lang="de"] span[data-lang="de"] { display: inline; }
+    html[data-active-lang="fr"] [data-lang="fr"] { display: block; }
+    html[data-active-lang="fr"] span[data-lang="fr"] { display: inline; }
+    html[data-active-lang="es"] [data-lang="es"] { display: block; }
+    html[data-active-lang="es"] span[data-lang="es"] { display: inline; }
+    html[data-active-lang="pt-BR"] [data-lang="pt-BR"] { display: block; }
+    html[data-active-lang="pt-BR"] span[data-lang="pt-BR"] { display: inline; }
+    html[data-active-lang="it"] [data-lang="it"] { display: block; }
+    html[data-active-lang="it"] span[data-lang="it"] { display: inline; }
   </style>
 </head>
 <body>
@@ -95,72 +142,184 @@
           <div class="brand-sub">App Store Studio</div>
         </div>
       </a>
-      <div class="lang-switch" role="group" aria-label="Language switcher">
-        <button id="btn-en" onclick="setLang('en')">English</button>
-        <button id="btn-zh" onclick="setLang('zh')">简体中文</button>
-      </div>
+      <label class="lang-picker" aria-label="Language">
+        <span aria-hidden="true">🌐</span>
+        <select id="lang-select" onchange="setLang(this.value)">
+          <option value="en">English</option>
+          <option value="zh-Hans">简体中文</option>
+          <option value="zh-Hant">繁體中文</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="de">Deutsch</option>
+          <option value="fr">Français</option>
+          <option value="es">Español</option>
+          <option value="pt-BR">Português (Brasil)</option>
+          <option value="it">Italiano</option>
+        </select>
+      </label>
     </header>
 
     <main>
       <div data-lang="en">
-        <div style="margin-top: 28px;"><span class="pill">● Zero Telemetry · Local Keychain · Direct API</span></div>
+<div style="margin-top: 28px;"><span class="pill">● Zero Telemetry · Local Keychain · Direct API</span></div>
         <h1>Fastore Legal &amp; Support Center</h1>
         <p class="lead">Fastore is an independent third-party macOS studio for App Store Connect with local-first safety guardrails, multi-locale editing, and snapshot rollback.</p>
         <div class="cards">
-          <a class="card" href="./privacy/">
-            <h2>Privacy Policy →</h2>
-            <p>Zero relay servers, local macOS Keychain storage, BYOK AI direct disclosure, and data control.</p>
-          </a>
-          <a class="card" href="./support/">
-            <h2>Support &amp; FAQ →</h2>
-            <p>API Key (.p8) setup, sandboxed .ipa/.pkg upload, GitOps bookmarks, Demo mode, and contact info.</p>
-          </a>
-          <a class="card" href="./terms/">
-            <h2>Terms of Use →</h2>
-            <p>License scope, independent third-party disclaimer, and responsibilities for App Store Connect actions.</p>
-          </a>
+          <a class="card" href="./privacy/"><h2>Privacy Policy →</h2><p>Zero relay servers, local macOS Keychain storage, BYOK AI direct disclosure, and data control.</p></a>
+          <a class="card" href="./support/"><h2>Support &amp; FAQ →</h2><p>API Key (.p8) setup, sandboxed .ipa/.pkg upload, GitOps bookmarks, Demo mode, and contact info.</p></a>
+          <a class="card" href="./terms/"><h2>Terms of Use →</h2><p>License scope, independent third-party disclaimer, and responsibilities for App Store Connect actions.</p></a>
         </div>
       </div>
 
-      <div data-lang="zh">
-        <div style="margin-top: 28px;"><span class="pill">● 零遥测 · 本机钥匙串 · 官方接口直连</span></div>
+      <div data-lang="zh-Hans">
+<div style="margin-top: 28px;"><span class="pill">● 零遥测 · 本机钥匙串 · 官方接口直连</span></div>
         <h1>Fastore 法务与技术支持中心</h1>
         <p class="lead">Fastore 是一款面向 App Store Connect 的独立第三方 macOS 发布工作台，提供推送前 Plan &amp; Diff 安全护栏、多语言本地化与快照回滚能力。</p>
         <div class="cards">
-          <a class="card" href="./privacy/">
-            <h2>隐私政策 →</h2>
-            <p>无中转服务器、私钥仅存本机 macOS 钥匙串、BYOK 第三方 AI 直连披露与数据删除指南。</p>
-          </a>
-          <a class="card" href="./support/">
-            <h2>技术支持与常见问题 →</h2>
-            <p>API 密钥（.p8）获取、沙盒纯 REST 传包、GitOps 目录授权、演示模式与联系支持方式。</p>
-          </a>
-          <a class="card" href="./terms/">
-            <h2>服务条款 →</h2>
-            <p>软件使用许可、独立第三方免责声明及使用 App Store Connect 与第三方 AI 服务的相关责任说明。</p>
-          </a>
+          <a class="card" href="./privacy/"><h2>隐私政策 →</h2><p>无中转服务器、私钥仅存本机 macOS 钥匙串、BYOK 第三方 AI 直连披露与数据删除指南。</p></a>
+          <a class="card" href="./support/"><h2>技术支持与常见问题 →</h2><p>API 密钥（.p8）获取、沙盒纯 REST 传包、GitOps 目录授权、演示模式与联系支持方式。</p></a>
+          <a class="card" href="./terms/"><h2>服务条款 →</h2><p>软件使用许可、独立第三方免责声明及使用 App Store Connect 与第三方 AI 服务的相关责任说明。</p></a>
+        </div>
+      </div>
+
+      <div data-lang="zh-Hant">
+<div style="margin-top: 28px;"><span class="pill">● 零遙測 · 本機鑰匙圈 · 官方介面直連</span></div>
+        <h1>Fastore 法務與技術支援中心</h1>
+        <p class="lead">Fastore 是一款專為 App Store Connect 打造的獨立第三方 macOS 發佈工作台，提供推送前 Plan &amp; Diff 安全護欄、多語言本地化與快照回復能力。</p>
+        <div class="cards">
+          <a class="card" href="./privacy/"><h2>隱私權政策 →</h2><p>無中轉伺服器、私鑰僅存本機 macOS 鑰匙圈、BYOK 第三方 AI 直連揭露與資料控制說明。</p></a>
+          <a class="card" href="./support/"><h2>技術支援與常見問題 →</h2><p>API 金鑰（.p8）取得、沙盒純 REST 上傳建置、GitOps 目錄授權、離線示範模式與聯絡方式。</p></a>
+          <a class="card" href="./terms/"><h2>服務條款 →</h2><p>軟體授權範圍、獨立第三方聲明，以及操作 App Store Connect 與第三方 AI 服務的相關責任。</p></a>
+        </div>
+      </div>
+
+      <div data-lang="ja">
+<div style="margin-top: 28px;"><span class="pill">● テレメトリなし · ローカルキーチェーン · 公式 API 直結</span></div>
+        <h1>Fastore 法務・サポートセンター</h1>
+        <p class="lead">Fastore は、ローカル優先の安全ガードレール、多言語メタデータ編集、スナップショット復元を備えた App Store Connect 向けの独立サードパーティ製 macOS スタジオです。</p>
+        <div class="cards">
+          <a class="card" href="./privacy/"><h2>プライバシーポリシー →</h2><p>中継サーバー不使用、macOS キーチェーンでのローカル保存、BYOK AI の直接送信開示とデータ管理。</p></a>
+          <a class="card" href="./support/"><h2>サポート・FAQ →</h2><p>API キー（.p8）設定、サンドボックス内 REST ビルド送信、GitOps ブックマーク、デモモード、お問い合わせ。</p></a>
+          <a class="card" href="./terms/"><h2>利用規約 →</h2><p>ライセンス範囲、独立サードパーティに関する免責事項、App Store Connect 操作の責任について。</p></a>
+        </div>
+      </div>
+
+      <div data-lang="ko">
+<div style="margin-top: 28px;"><span class="pill">● 텔레메트리 없음 · 로컬 키체인 · 공식 API 직접 연결</span></div>
+        <h1>Fastore 법무 및 지원 센터</h1>
+        <p class="lead">Fastore는 로컬 우선 안전 가드레일, 다국어 메타데이터 편집, 스냅샷 복원을 제공하는 App Store Connect용 독립 서드파티 macOS 스튜디오입니다.</p>
+        <div class="cards">
+          <a class="card" href="./privacy/"><h2>개인정보 처리방침 →</h2><p>중계 서버 없음, macOS 키체인 로컬 저장, BYOK AI 직접 전송 고지 및 데이터 제어 안내.</p>
+          <a class="card" href="./support/"><h2>지원 및 자주 묻는 질문 →</h2><p>API 키(.p8) 발급, 샌드박스 REST 빌드 업로드, GitOps 북마크, 데모 모드 및 문의 방법.</p>
+          <a class="card" href="./terms/"><h2>이용약관 →</h2><p>라이선스 범위, 독립 서드파티 고지 및 App Store Connect 작업에 대한 사용자 책임 안내.</p>
+        </div>
+      </div>
+
+      <div data-lang="de">
+<div style="margin-top: 28px;"><span class="pill">● Keine Telemetrie · Lokaler Schlüsselbund · Direkte API</span></div>
+        <h1>Fastore Rechts- &amp; Support-Center</h1>
+        <p class="lead">Fastore ist ein unabhängiges macOS-Drittanbieter-Studio für App Store Connect mit lokalen Sicherheits-Guardrails, Mehrsprachen-Bearbeitung und Snapshot-Wiederherstellung.</p>
+        <div class="cards">
+          <a class="card" href="./privacy/"><h2>Datenschutzerklärung →</h2><p>Keine Relay-Server, lokale Speicherung im macOS-Schlüsselbund, BYOK-KI-Offenlegung und Datenkontrolle.</p></a>
+          <a class="card" href="./support/"><h2>Support &amp; FAQ →</h2><p>Einrichtung von API-Schlüsseln (.p8), Sandbox-Upload für .ipa/.pkg, GitOps-Lesezeichen, Demo-Modus und Kontakt.</p></a>
+          <a class="card" href="./terms/"><h2>Nutzungsbedingungen →</h2><p>Lizenzumfang, Hinweis auf unabhängige Drittanbieter-Stellung und Verantwortung für App Store Connect-Aktionen.</p></a>
+        </div>
+      </div>
+
+      <div data-lang="fr">
+<div style="margin-top: 28px;"><span class="pill">● Zéro télémétrie · Trousseau local · API directe</span></div>
+        <h1>Centre juridique et d'assistance Fastore</h1>
+        <p class="lead">Fastore est un studio macOS tiers indépendant pour App Store Connect offrant des garde-fous locaux, l'édition multilingue et la restauration par instantanés.</p>
+        <div class="cards">
+          <a class="card" href="./privacy/"><h2>Politique de confidentialité →</h2><p>Aucun serveur relais, stockage local dans le Trousseau macOS, transparence IA BYOK et contrôle des données.</p></a>
+          <a class="card" href="./support/"><h2>Assistance et FAQ →</h2><p>Clé API (.p8), envoi .ipa/.pkg en sandbox, signets GitOps, mode Démo hors ligne et contact.</p></a>
+          <a class="card" href="./terms/"><h2>Conditions d'utilisation →</h2><p>Étendue de la licence, mention de tiers indépendant et responsabilité liée aux actions App Store Connect.</p></a>
+        </div>
+      </div>
+
+      <div data-lang="es">
+<div style="margin-top: 28px;"><span class="pill">● Cero telemetría · Llavero local · API directa</span></div>
+        <h1>Centro legal y de soporte de Fastore</h1>
+        <p class="lead">Fastore es un estudio macOS independiente de terceros para App Store Connect con barreras de seguridad locales, edición multilingüe y reversión mediante instantáneas.</p>
+        <div class="cards">
+          <a class="card" href="./privacy/"><h2>Política de privacidad →</h2><p>Sin servidores intermediarios, Llavero local de macOS, transparencia de IA BYOK y control de datos.</p></a>
+          <a class="card" href="./support/"><h2>Soporte y preguntas frecuentes →</h2><p>Configuración de clave API (.p8), carga .ipa/.pkg en sandbox, marcadores GitOps, modo Demo y contacto.</p></a>
+          <a class="card" href="./terms/"><h2>Términos de uso →</h2><p>Alcance de licencia, aviso de tercero independiente y responsabilidades en App Store Connect.</p></a>
+        </div>
+      </div>
+
+      <div data-lang="pt-BR">
+<div style="margin-top: 28px;"><span class="pill">● Zero telemetria · Chaves locais · API direta</span></div>
+        <h1>Central Jurídica e de Suporte do Fastore</h1>
+        <p class="lead">O Fastore é um estúdio macOS independente de terceiros para o App Store Connect, com proteções locais, edição multilíngue e reversão por snapshots.</p>
+        <div class="cards">
+          <a class="card" href="./privacy/"><h2>Política de Privacidade →</h2><p>Sem servidores intermediários, armazenamento nas Chaves do macOS, transparência de IA BYOK e controle de dados.</p></a>
+          <a class="card" href="./support/"><h2>Suporte e FAQ →</h2><p>Configuração de chave API (.p8), envio .ipa/.pkg em sandbox, favoritos GitOps, modo Demo e contato.</p></a>
+          <a class="card" href="./terms/"><h2>Termos de Uso →</h2><p>Escopo da licença, aviso de terceiro independente e responsabilidades nas ações do App Store Connect.</p></a>
+        </div>
+      </div>
+
+      <div data-lang="it">
+<div style="margin-top: 28px;"><span class="pill">● Zero telemetria · Portachiavi locale · API diretta</span></div>
+        <h1>Centro legale e di supporto Fastore</h1>
+        <p class="lead">Fastore è uno studio macOS indipendente di terze parti per App Store Connect con protezioni locali, modifica multilingua e ripristino tramite snapshot.</p>
+        <div class="cards">
+          <a class="card" href="./privacy/"><h2>Informativa sulla privacy →</h2><p>Nessun server intermedio, Portachiavi locale di macOS, trasparenza AI BYOK e controllo dei dati.</p></a>
+          <a class="card" href="./support/"><h2>Supporto e FAQ →</h2><p>Configurazione chiave API (.p8), upload .ipa/.pkg in sandbox, segnalibri GitOps, modalità Demo e contatti.</p></a>
+          <a class="card" href="./terms/"><h2>Termini di utilizzo →</h2><p>Ambito della licenza, dichiarazione di terze parti indipendenti e responsabilità su App Store Connect.</p></a>
         </div>
       </div>
     </main>
 
     <footer>
       <div data-lang="en">Fastore is an independent third-party studio for App Store Connect and is not affiliated with, sponsored by, or endorsed by Apple Inc. App Store, App Store Connect, TestFlight, and macOS are trademarks of Apple Inc.</div>
-      <div data-lang="zh">Fastore 是面向 App Store Connect 的独立第三方工具，与 Apple Inc. 无任何隶属、赞助或背书关系。App Store、App Store Connect、TestFlight 与 macOS 均为 Apple Inc. 的注册商标。</div>
+      <div data-lang="zh-Hans">Fastore 是面向 App Store Connect 的独立第三方工具，与 Apple Inc. 无任何隶属、赞助或背书关系。App Store、App Store Connect、TestFlight 与 macOS 均为 Apple Inc. 的注册商标。</div>
+      <div data-lang="zh-Hant">Fastore 是專為 App Store Connect 打造的獨立第三方工具，與 Apple Inc. 無任何隸屬、贊助或背書關係。App Store、App Store Connect、TestFlight 與 macOS 皆為 Apple Inc. 的註冊商標。</div>
+      <div data-lang="ja">Fastore は App Store Connect 向けの独立したサードパーティ製ツールであり、Apple Inc. と提携・後援・承認の関係にはありません。App Store、App Store Connect、TestFlight、macOS は Apple Inc. の商標です。</div>
+      <div data-lang="ko">Fastore는 App Store Connect용 독립 서드파티 도구이며 Apple Inc.와 제휴, 후원 또는 보증 관계가 없습니다. App Store, App Store Connect, TestFlight 및 macOS는 Apple Inc.의 상표입니다.</div>
+      <div data-lang="de">Fastore ist ein unabhängiges Drittanbieter-Studio für App Store Connect und steht in keiner Verbindung zu Apple Inc. und wird von Apple Inc. weder gesponsert noch unterstützt. App Store, App Store Connect, TestFlight und macOS sind Marken von Apple Inc.</div>
+      <div data-lang="fr">Fastore est un studio tiers indépendant pour App Store Connect et n'est ni affilié à, ni sponsorisé par, ni approuvé par Apple Inc. App Store, App Store Connect, TestFlight et macOS sont des marques d'Apple Inc.</div>
+      <div data-lang="es">Fastore es un estudio independiente de terceros para App Store Connect y no está afiliado, patrocinado ni respaldado por Apple Inc. App Store, App Store Connect, TestFlight y macOS son marcas registradas de Apple Inc.</div>
+      <div data-lang="pt-BR">O Fastore é um estúdio independente de terceiros para o App Store Connect e não é afiliado, patrocinado nem endossado pela Apple Inc. App Store, App Store Connect, TestFlight e macOS são marcas registradas da Apple Inc.</div>
+      <div data-lang="it">Fastore è uno studio indipendente di terze parti per App Store Connect e non è affiliato, sponsorizzato né approvato da Apple Inc. App Store, App Store Connect, TestFlight e macOS sono marchi di Apple Inc.</div>
     </footer>
   </div>
   <script>
+    var SUPPORTED = ["en","zh-Hans","zh-Hant","ja","ko","de","fr","es","pt-BR","it"];
+    function normalizeLang(raw) {
+      if (!raw) return null;
+      var s = String(raw).trim();
+      var lower = s.toLowerCase();
+      if (lower === "zh" || lower === "zh-cn" || lower === "zh-sg" || lower.indexOf("zh-hans") === 0) return "zh-Hans";
+      if (lower === "zh-tw" || lower === "zh-hk" || lower === "zh-mo" || lower.indexOf("zh-hant") === 0) return "zh-Hant";
+      if (lower.indexOf("ja") === 0) return "ja";
+      if (lower.indexOf("ko") === 0) return "ko";
+      if (lower.indexOf("de") === 0) return "de";
+      if (lower.indexOf("fr") === 0) return "fr";
+      if (lower.indexOf("es") === 0) return "es";
+      if (lower.indexOf("pt") === 0) return "pt-BR";
+      if (lower.indexOf("it") === 0) return "it";
+      if (lower.indexOf("en") === 0) return "en";
+      return SUPPORTED.indexOf(s) >= 0 ? s : null;
+    }
     function setLang(lang) {
-      document.documentElement.setAttribute('data-active-lang', lang);
-      document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
-      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-      document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
-      try { localStorage.setItem('fastore_lang', lang); } catch (_) {}
+      var code = normalizeLang(lang) || "en";
+      document.documentElement.setAttribute("data-active-lang", code);
+      document.documentElement.lang = code;
+      var sel = document.getElementById("lang-select");
+      if (sel && sel.value !== code) sel.value = code;
+      try { localStorage.setItem("fastore_lang", code); } catch (_) {}
     }
     (function init() {
+      var queryLang = null;
+      try {
+        var params = new URLSearchParams(window.location.search);
+        queryLang = normalizeLang(params.get("lang"));
+      } catch (_) {}
       var saved = null;
-      try { saved = localStorage.getItem('fastore_lang'); } catch (_) {}
-      var pref = saved || ((navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en');
-      setLang(pref);
+      try { saved = normalizeLang(localStorage.getItem("fastore_lang")); } catch (_) {}
+      var browser = normalizeLang(navigator.language || (navigator.languages && navigator.languages[0]));
+      setLang(queryLang || saved || browser || "en");
     })();
   </script>
 </body>
